@@ -160,10 +160,36 @@
   .platforms li { display: flex; align-items: center; gap: var(--s-3); font-size: var(--t-body); }
   @media (max-width: 639px) { .platforms { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s-5) var(--s-3); } }
 
-  /* short screens (a laptop with the browser bars): a section grows with its content instead of being covered by the next one */
-  @media (min-width: 640px) {
-    main > section.section:not(.hero):not(.g2), footer.closing { height: auto; min-height: calc(var(--h, 1) * 100svh); }
-    #citas .app.ui { min-height: 480px; }
+
+  /* ===== responsive: sections take the height of their content (not one screen each), so nothing is left
+     empty on a tall screen (a phone in desktop mode) and nothing is covered on a short one ===== */
+  main > section.section, footer.closing { height: auto !important; min-height: 0 !important; padding-top: clamp(72px, 9vw, 128px); padding-bottom: clamp(72px, 9vw, 128px); }
+  main > section.g2 > .wrap, footer.closing.g2m > .wrap { display: block !important; }
+  #servicios .wrap > .grid { margin-top: var(--s-5); }
+  footer.closing > .wrap > .closing__links { margin-top: clamp(64px, 8vw, 112px); }
+  /* the hero: one screen on a laptop, never taller than 900px */
+  main > section.hero { height: min(100svh, 900px) !important; min-height: 640px; }
+  /* the app window and the frames get their own heights, since a section no longer fills a screen */
+  #citas .app.ui { height: 560px; flex: none; }
+  #servicios .panel { --p-h: 300px !important; }
+  #servicios .wrap > .grid .panel { --p-h: 300px !important; }
+  @media (max-width: 1023px) {
+    main > section.hero { height: auto !important; min-height: 0; padding-bottom: var(--s-8); }
+    .hero--split .hero__media { flex: none !important; height: 520px; }
+    #citas .app.ui { height: 600px; }
+    #citas .ui-win__age, #citas .ui-win__cols span:last-child { display: none; }
+    #servicios .panel, #servicios .wrap > .grid .panel { --p-h: 260px !important; }
+  }
+  @media (max-width: 639px) {
+    main > section.section, footer.closing { padding-top: 72px; padding-bottom: calc(64px + var(--bar, 0px)); }
+    .hero--split .hero__media { height: 440px; }
+    .hero__media .ui-calendar { width: 100%; }
+    .hero__media .stage > .at-corner { --ax: 16px !important; --ay: 16px !important; right: 16px; }
+    .hero__media .ly-float { display: none; }
+    #citas .app.ui { height: 440px; }
+    main > section.hero { padding-bottom: var(--s-5); }
+    #servicios .panel, #servicios .wrap > .grid .panel { --p-h: 220px !important; }
+    .tools-panel { --p-h: 300px; }
   }
 </style>
 </head>
@@ -184,7 +210,7 @@
           <div class="wrap grid">
             <div class="menu-col span-3">
               <p class="t-label">Productos propios</p>
-              <a href="#citas">Venuz Citas<span>Agenda online para salones</span></a>
+              <a href="#citas">Venuz Citas<span>Agenda digital con citas</span></a>
               <a href="#aurora">Aurora<span>Reproductor libre y gratuito</span></a>
             </div>
             <div class="menu-col span-3">
@@ -222,7 +248,7 @@
       <div class="hero__text span-5">
         <p class="hero__kicker"><span class="dot" aria-hidden="true"></span>Desde Medellín, Colombia</p>
         <h1 id="hero-h">Software y páginas web para negocios</h1>
-        <p class="hero__lead">Hacemos páginas web, catálogos, tiendas en línea y software de inventario. Venuz Citas, nuestra agenda online, recibe reservas las 24 horas.</p>
+        <p class="hero__lead">Hacemos páginas web, catálogos, tiendas en línea y software de inventario. Venuz Citas, nuestra agenda digital, recibe reservas las 24 horas.</p>
         <div class="btn-row">
           <a class="btn btn--primary" href="https://wa.me/573150140881" target="_blank" rel="noopener">Escribir por WhatsApp<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
           <a class="btn btn--secondary" href="#citas">Ver Venuz Citas</a>
@@ -273,9 +299,9 @@
   <section class="section" id="citas" aria-labelledby="citas-h">
     <div class="wrap">
       <div class="grid grid--top">
-        <h2 id="citas-h" class="span-5"><img class="citas-logo" src="assets/brand/venuz-citas-logo.svg" alt="Venuz" width="160" height="40"> Citas, la agenda online para salones</h2>
+        <h2 id="citas-h" class="span-5"><img class="citas-logo" src="assets/brand/venuz-citas-logo.svg" alt="Venuz" width="160" height="40"> Citas, la agenda digital para cualquier negocio con citas</h2>
         <div class="span-6 start-7 stack-4">
-          <p>Tus clientes reservan solos desde tu link, a cualquier hora. Tú aceptas con un toque y WhatsApp confirma. Tu logo, tus colores y tus servicios en venuzcitas.com/tunegocio.</p>
+          <p>Tus clientes reservan solos desde tu link, a cualquier hora. Tú aceptas con un toque y WhatsApp confirma. Sirve para estéticas, barberías, uñas, peluquerías y cualquier negocio que trabaja con citas, con tu logo y tus colores en venuzcitas.com/tunegocio.</p>
           <p class="t-small muted">15 días gratis, sin tarjeta. Después, desde $49.900 al mes.</p>
           <a class="link" href="https://venuzcitas.com" target="_blank" rel="noopener">Visitar venuzcitas.com</a>
         </div>
