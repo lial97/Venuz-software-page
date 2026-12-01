@@ -1,0 +1,53 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "index.html"
+        ],
+        "createdAt": "2026-12-01T17:24:12.609Z",
+        "reason": "Claude: design-taste-frontend kit structure with intentional flush edges (app-frame panes, fragment panels that cut their UI, section inset by .wrap)"
+      },
+      {
+        "rule": "pulsing-dot",
+        "value": "*",
+        "files": [
+          "index.html"
+        ],
+        "createdAt": "2026-12-01T17:24:12.620Z",
+        "reason": "Claude: a typing indicator in the chat mock and the split hero's float-card dot on a new-booking notice; both rest under reduced motion"
+      },
+      {
+        "rule": "side-tab",
+        "value": "*",
+        "files": [
+          "index.html"
+        ],
+        "createdAt": "2026-12-01T17:24:12.631Z",
+        "reason": "Claude: selected-row marker inside the kit's search fragment mock, not page UI"
+      },
+      {
+        "rule": "radial-halo",
+        "value": "*",
+        "files": [
+          "index.html"
+        ],
+        "createdAt": "2026-12-01T17:24:12.642Z",
+        "reason": "Claude: the kit diagram panel's lit ground (design-taste-frontend tech card ground), not a page glow"
+      },
+      {
+        "rule": "pulsing-dot",
+        "value": "*",
+        "files": [
+          "404.html"
+        ],
+        "createdAt": "2026-12-01T18:13:36.819Z",
+        "reason": "Claude: the .ly-live rule comes from the shared kit stylesheet layout.css; 404.html has no element that uses it, so nothing pulses on this page"
+      }
+    ]
+  }
+}
