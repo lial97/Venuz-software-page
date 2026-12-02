@@ -47,6 +47,24 @@
         ],
         "createdAt": "2026-12-01T18:13:36.819Z",
         "reason": "Claude: the .ly-live rule comes from the shared kit stylesheet layout.css; 404.html has no element that uses it, so nothing pulses on this page"
+      },
+      {
+        "rule": "buried-raster",
+        "value": "*",
+        "files": [
+          "index.html"
+        ],
+        "createdAt": "2026-12-02T18:50:38.799Z",
+        "reason": "Claude: crossfading screenshot slideshow (Venuz Citas and Aurora showcases); inactive slides sit at opacity 0 and fade in on rotation"
+      },
+      {
+        "rule": "kicker-above-heading",
+        "value": "*",
+        "files": [
+          "index.html"
+        ],
+        "createdAt": "2026-12-02T19:12:49.200Z",
+        "reason": "Claude: the user supplied both section references (Venuz badge pill, Aurora mono tag) and asked to follow them"
       }
     ]
   }

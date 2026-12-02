@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Venuz Software: software y páginas web para negocios en Medellín</title>
-<meta name="description" content="Desarrollo de páginas web, catálogos, tiendas en línea y software de inventario para negocios de Colombia. Creadores de Venuz Citas y Aurora.">
+<title>Venuz Software: empresa de software y páginas web en Medellín</title>
+<meta name="description" content="Desarrollamos software, páginas web, APIs e invitaciones digitales, y damos asesoría tecnológica a negocios de Colombia. Creadores de Venuz Citas y Aurora.">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="es_CO">
 <meta property="og:site_name" content="Venuz Software">
-<meta property="og:title" content="Venuz Software: software y páginas web para negocios en Medellín">
-<meta property="og:description" content="Páginas web, tiendas en línea, inventario y asesoría tecnológica. Creadores de Venuz Citas y Aurora.">
+<meta property="og:title" content="Venuz Software: empresa de software y páginas web en Medellín">
+<meta property="og:description" content="Software, páginas web, APIs, invitaciones digitales y asesoría tecnológica. Creadores de Venuz Citas y Aurora.">
 <meta property="og:url" content="https://venuzsoftware.tech/">
 <meta property="og:image" content="https://venuzsoftware.tech/share.jpg">
 <meta name="twitter:card" content="summary_large_image">
@@ -42,14 +42,8 @@
 }
 </style>
 <link rel="stylesheet" href="assets/ui/base.css">
-<link rel="stylesheet" href="assets/ui/calendar/fragment.css">
-<link rel="stylesheet" href="assets/ui/window/fragment.css">
-<link rel="stylesheet" href="assets/ui/chat/fragment.css">
-<link rel="stylesheet" href="assets/ui/search/fragment.css">
-<link rel="stylesheet" href="assets/ui/notify/fragment.css">
-<link rel="stylesheet" href="assets/ui/stat/fragment.css">
-<link rel="stylesheet" href="assets/ui/checklist/fragment.css">
 <link rel="stylesheet" href="assets/diagrams/diagram.css">
+<link rel="stylesheet" href="assets/site/site.css">
 <script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
 <script src="assets/backgrounds/backgrounds.js"></script>
 <script>document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)</script>
@@ -60,144 +54,62 @@
   /* the client's own mark beside the name (nav and footer) */
   .nav__logo .logo-mark { width: 26px; height: 26px; flex: none; }
   .footer--dark .nav__logo .logo-mark { width: 40px; height: 40px; }
+  .menu-card .panel { overflow: hidden; }
+  .menu-card .panel img { width: 100%; height: 100%; object-fit: cover; object-position: top left; display: block; }
 
-  .citas-logo { display: inline-block; height: 0.95em; width: auto; vertical-align: -0.12em; }
-  /* hero: Venuz Citas' agenda on the lit stage */
-  .hero__media .stage { position: absolute; inset: 0; }
-  .hero__media .ui-calendar { width: 440px; }
-
-  /* app-frame (sections-library.md, app-frame) */
-  .app.ui { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); margin-top: var(--s-7); background: var(--u-bg); border: 1px solid var(--u-border); border-radius: var(--u-r); box-shadow: var(--u-shadow); }
-  .app > .app__pane { position: relative; min-width: 0; min-height: 0; overflow: hidden; }
-  .app > .app__pane + .app__pane { border-left: 1px solid var(--u-line); }
-  .app > .app__pane > .ui-panel { width: 100%; border: 0; border-radius: 0; box-shadow: none; }
-  .app > .app__pane::after { content: ""; position: absolute; inset: auto 0 0 0; height: 64px; background: linear-gradient(transparent, var(--u-bg)); pointer-events: none; }
-  @media (min-width: 1024px) and (max-width: 1279px) { .app.ui { grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); } }
-  @media (max-width: 1023px) {
-    .app.ui { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); }
-    .app > .app__pane--list { max-height: 252px; }
-    .app > .app__pane--list::after { display: none; }
-    .app .ui-win__side { display: none; }
-    .app .ui-win__body { grid-template-columns: minmax(0, 1fr); }
-    .app > .app__pane + .app__pane { border-left: 0; border-top: 1px solid var(--u-line); }
-  }
-  @media (max-width: 639px) {
-    .app.ui { grid-template-rows: minmax(0, 1fr); }
-    .app > .app__pane--list { display: none; }
-    .app > .app__pane + .app__pane { border-top: 0; }
-  }
-
-  /* Aurora: the player, drawn as live HTML inside the split frame */
-  .player { width: 100%; border-radius: 20px; background: #12161c; color: #eef1f4; padding: 24px; box-shadow: 0 30px 60px -30px rgba(0,0,0,.45); font-family: var(--font-text); }
-  .player__art { height: 150px; border-radius: 14px; background: radial-gradient(120% 90% at 20% 15%, #f2a65a 0%, #d8574a 38%, #234a63 78%, #12161c 100%); position: relative; overflow: hidden; }
-  .player__art::after { content: ""; position: absolute; inset: auto 0 0 0; height: 60%; background: linear-gradient(transparent, rgba(18,22,28,.55)); }
-  .player__eq { position: absolute; left: 20px; bottom: 18px; display: flex; gap: 5px; align-items: flex-end; height: 44px; z-index: 1; }
-  .player__eq i { width: 6px; border-radius: 3px; background: rgba(255,255,255,.85); }
-  .player__meta { display: flex; justify-content: space-between; align-items: baseline; margin-top: 20px; gap: 16px; }
-  .player__title { font-size: 20px; font-weight: 500; }
-  .player__artist { font-size: 14px; color: #a9b2bc; margin-top: 2px; }
-  .player__tag { font-size: 13px; color: #f2a65a; border: 1px solid rgba(242,166,90,.45); border-radius: 99px; padding: 3px 10px; white-space: nowrap; }
-  .player__bar { height: 4px; border-radius: 2px; background: rgba(255,255,255,.14); margin-top: 20px; overflow: hidden; }
-  .player__bar i { display: block; height: 100%; width: 42%; background: linear-gradient(90deg, #f2a65a, #d8574a); }
-  .player__time { display: flex; justify-content: space-between; font: 13px var(--font-mono); color: #a9b2bc; margin-top: 8px; }
-  .player__lyrics { margin-top: 20px; display: grid; gap: 8px; font-size: 16px; line-height: 1.4; }
-  .player__lyrics span { color: #8b95a0; }
-  .player__lyrics span.is-now { color: #fff; font-weight: 500; }
-  .facts-list { list-style: none; padding: 0; margin: var(--s-5) 0 0; display: grid; gap: var(--s-3); }
-  .facts-list li { display: flex; gap: var(--s-3); align-items: center; font-size: var(--t-body); }
-  .facts-list .ic-row { display: flex; gap: var(--s-2); }
-
-  /* services 2x2 */
-  #servicios .panel { --p-h: 300px; }
-  @media (max-width: 639px) { #servicios .panel { --p-h: 160px; } }
+  .facts-list { list-style: none; padding: 0; margin: var(--s-5) 0 0; display: grid; gap: var(--s-2); }
+  .facts-list li { position: relative; padding-left: 18px; font-size: var(--t-body); }
+  .facts-list li::before { content: ""; position: absolute; left: 0; top: .62em; width: 6px; height: 6px; border-radius: 50%; background: var(--accent); }
 
   /* about: the tools Alexander works with */
   .tools-panel { --p-h: 360px; margin-top: var(--s-5); }
-  @media (max-width: 639px) { .tools-panel { --p-h: 260px; } }
-  .tools { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s-3); margin-top: var(--s-5); }
-  .tool { display: flex; align-items: center; gap: var(--s-3); padding: var(--s-3) 0; font-size: var(--t-body); }
-  .social-row { display: flex; flex-wrap: wrap; gap: var(--s-3); margin-top: var(--s-6); }
-  .social-row { gap: var(--s-6); }
+  .social-row { display: flex; flex-wrap: wrap; gap: var(--s-6); margin-top: var(--s-6); }
   .social-row a { display: inline-flex; align-items: center; gap: var(--s-2); min-height: 44px; }
-  @media (max-width: 1279px) { .tool { flex-direction: column; gap: var(--s-2); padding: var(--s-2) 0; font-size: var(--t-small); text-align: center; } }
+
   @media (max-width: 639px) {
-    .tools { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s-2); }
     .social-row { margin-top: var(--s-5); }
-    .steps-head { margin-top: var(--s-7); }
+    .tools-panel { --p-h: 300px; }
   }
-
-  /* process: four steps as an open list */
-  .steps-head { margin-top: var(--s-8); }
-  .steps-list { list-style: none; margin: var(--s-5) 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--s-5); counter-reset: s; }
-  .steps-list li { border-top: 1px solid var(--inv-line, rgba(222,218,211,.18)); padding-top: var(--s-5); counter-increment: s; }
-  .steps-list li::before { content: "0" counter(s); display: block; font: 500 var(--t-small) var(--font-mono); color: var(--muted); margin-bottom: var(--s-4); }
-  .steps-list h3 { font-size: var(--t-card); margin: 0 0 var(--s-2); }
-  .steps-list p { margin: 0; }
-  @media (max-width: 1023px) { .steps-list { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-  @media (max-width: 639px) { .steps-list { grid-template-columns: minmax(0, 1fr); gap: var(--s-4); } }
-
-  /* tablet and phone heights */
-  @media (min-width: 640px) and (max-width: 1023px) {
-    #servicios .panel { --p-h: calc((100svh - 700px) / 2); }
-    #servicios .grid > .card { grid-column: 1 / -1; }
-    #servicios .wrap > .grid .panel { --p-h: calc((100svh - 480px) / 2); }
-    #aurora .player__lyrics { display: none; }
-    #aurora .frame--split { aspect-ratio: auto; height: 400px; }
-  }
-  @media (max-width: 359px) { footer .btn.btn--xl { font-size: 16px; padding-inline: 16px; white-space: normal; } footer.closing > .wrap > * { min-width: 0; } .closing__links .grid { grid-template-columns: minmax(0, 1fr); } .closing__links .grid > * { grid-column: 1 / -1; } }
-  @media (max-width: 639px) {
-    #aurora .frame--split { aspect-ratio: auto; height: 250px; }
-    #aurora .stage > .fit { --ax: 16px; --ay: 16px; }
-    #aurora .player { padding: 16px; }
-    #aurora .player__art { height: 64px; }
-    #aurora .player__lyrics { display: none; }
-    .facts-list { gap: var(--s-2); }
-  }
-
-  /* statement: where the products run */
   #hecho .mo-la__sub { color: var(--ink); }
-  .platforms { list-style: none; margin: var(--s-6) 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: var(--s-4) var(--s-6); }
-  .platforms li { display: flex; align-items: center; gap: var(--s-3); font-size: var(--t-body); }
-  @media (max-width: 639px) { .platforms { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s-5) var(--s-3); } }
+  .footer__col a { overflow-wrap: break-word; }
+  @media (max-width: 359px) { footer .btn.btn--xl { font-size: 16px; padding-inline: 16px; white-space: normal; } footer.closing > .wrap > * { min-width: 0; } .closing__links .grid { grid-template-columns: minmax(0, 1fr); } .closing__links .grid > * { grid-column: 1 / -1; } }
 
-
-  /* ===== responsive: sections take the height of their content (not one screen each), so nothing is left
-     empty on a tall screen (a phone in desktop mode) and nothing is covered on a short one ===== */
+  /* ===== sections take the height of their content, so nothing is left empty on a tall screen
+     (a phone in desktop mode) and nothing is covered on a short one ===== */
   main > section.section, footer.closing { height: auto !important; min-height: 0 !important; padding-top: clamp(72px, 9vw, 128px); padding-bottom: clamp(72px, 9vw, 128px); }
-  main > section.g2 > .wrap, footer.closing.g2m > .wrap { display: block !important; }
-  #servicios .wrap > .grid { margin-top: var(--s-5); }
+  footer.closing.g2m > .wrap { display: block !important; }
   footer.closing > .wrap > .closing__links { margin-top: clamp(64px, 8vw, 112px); }
   /* the hero: one screen on a laptop, never taller than 900px */
-  main > section.hero { height: min(100svh, 900px) !important; min-height: 640px; }
-  /* the app window and the frames get their own heights, since a section no longer fills a screen */
-  #citas .app.ui { height: 560px; flex: none; }
-  #servicios .panel { --p-h: 300px !important; }
-  #servicios .wrap > .grid .panel { --p-h: 300px !important; }
+  main > section.hero { height: min(100svh, 900px) !important; min-height: 680px; }
+  .hero--split .hero__media { display: flex; align-items: center; }
   @media (max-width: 1023px) {
     main > section.hero { height: auto !important; min-height: 0; padding-bottom: var(--s-8); }
-    .hero--split .hero__media { flex: none !important; height: 520px; }
-    #citas .app.ui { height: 600px; }
-    #citas .ui-win__age, #citas .ui-win__cols span:last-child { display: none; }
-    #servicios .panel, #servicios .wrap > .grid .panel { --p-h: 260px !important; }
+    .hero--split .hero__media { flex: none !important; height: auto; margin-top: var(--s-7); }
   }
   @media (max-width: 639px) {
     main > section.section, footer.closing { padding-top: 72px; padding-bottom: calc(64px + var(--bar, 0px)); }
-    .hero--split .hero__media { height: 440px; }
-    .hero__media .ui-calendar { width: 100%; }
-    .hero__media .stage > .at-corner { --ax: 16px !important; --ay: 16px !important; right: 16px; }
-    .hero__media .ly-float { display: none; }
-    #citas .app.ui { height: 440px; }
-    main > section.hero { padding-bottom: var(--s-5); }
-    #servicios .panel, #servicios .wrap > .grid .panel { --p-h: 220px !important; }
-    .tools-panel { --p-h: 300px; }
+    main > section.hero { padding-bottom: var(--s-7); }
   }
 </style>
 </head>
 <body class="bg-topglow">
-<!-- type: software (a studio selling its own software, plus web work for small businesses)
-     deal: hero split, nav nav-mega, close close-type, footer footer-dark, rhythm dark-band, buttons solid, mark ring (replaced by the client's own V mark), grounds bg-topglow on body (bg-paper dropped: its grain read as a busy ground under the UI text); effect grain-gradient in the Aurora frame ([data-visual])
-     palette putty-black-teal (second printed: the first, blush-sage-slate, dulled the client's lavender and peach logo), type geist
-     moments: letters-assemble on #hecho (its own statement section); iris-opens dealt first, swapped out: its ring shifted layout by 0.27 CLS while scrolling -->
+<!-- type: software (a software studio: custom software, web pages, APIs, online invitations, consulting; own products Venuz Citas and Aurora)
+     hero: brand first (the studio writing code beside its live result); products, portfolio and services follow.
+     every product visual is a real capture of the app (assets/venuz, assets/aurora), rotated in a laptop and a phone. -->
+
+<!-- folder masks for the portfolio (normalised objectBoundingBox paths: the tab notch on the left or the right) -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <mask id="folder-mask" maskUnits="objectBoundingBox" maskContentUnits="objectBoundingBox">
+      <rect x="0" y="0" width="1" height="1" fill="black"/>
+      <path fill="white" d="M0,.085 C0,.038 .029,0 .065,0 L.365,0 C.405,0 .425,.022 .448,.062 L.472,.104 C.492,.138 .515,.152 .555,.152 L.935,.152 C.971,.152 1,.19 1,.237 L1,.915 C1,.962 .971,1 .935,1 L.065,1 C.029,1 0,.962 0,.915 Z"/>
+    </mask>
+    <mask id="folder-mask-right" maskUnits="objectBoundingBox" maskContentUnits="objectBoundingBox">
+      <rect x="0" y="0" width="1" height="1" fill="black"/>
+      <path fill="white" d="M0,.237 C0,.19 .029,.152 .065,.152 L.445,.152 C.485,.152 .508,.138 .528,.104 L.552,.062 C.575,.022 .595,0 .635,0 L.935,0 C.971,0 1,.038 1,.085 L1,.915 C1,.962 .971,1 .935,1 L.065,1 C.029,1 0,.962 0,.915 Z"/>
+    </mask>
+  </defs>
+</svg>
 
 <header class="nav">
   <div class="wrap nav__bar">
@@ -210,27 +122,25 @@
           <div class="wrap grid">
             <div class="menu-col span-3">
               <p class="t-label">Productos propios</p>
-              <a href="#citas">Venuz Citas<span>Agenda digital con citas</span></a>
-              <a href="#aurora">Aurora<span>Reproductor libre y gratuito</span></a>
+              <a href="#citas">Venuz Citas<span>Agenda digital para negocios</span></a>
+              <a href="#aurora">Aurora<span>Reproductor gratis y libre</span></a>
             </div>
             <div class="menu-col span-3">
               <p class="t-label">Servicios</p>
-              <a href="#servicios">Páginas web<span>Sitios y catálogos</span></a>
-              <a href="#servicios">Tiendas en línea<span>Pedidos por WhatsApp</span></a>
-              <a href="#servicios">Inventario<span>Stock y ventas al día</span></a>
+              <a href="#servicios">Asesorías tecnológicas<span>Elegir bien la tecnología</span></a>
+              <a href="#servicios">Dominios y correo<span>Tu marca en la web</span></a>
+              <a href="#servicios">Mantenimiento<span>Computadores al día</span></a>
             </div>
             <a class="menu-card span-3 start-10" href="#aurora">
-              <div class="panel"><div class="stage stage--fade-br"><div class="at-corner" style="--ax:24px;--ay:24px">
-                <div class="player" style="width:300px;padding:16px"><div class="player__art" style="height:90px"></div><div class="player__meta"><span class="player__title" style="font-size:16px">Mezcla del día</span></div></div>
-              </div></div></div>
-              <span class="t-card">Aurora v0.4.0</span>
+              <div class="panel"><img src="assets/aurora/pc-rockola-sonando.webp" alt="" width="1280" height="800" loading="lazy"></div>
+              <span class="t-card">Aurora 0.5.0</span>
               <span class="t-small muted">Para Android, Windows y Linux</span>
             </a>
           </div>
         </div>
       </div>
+      <div class="nav__item"><a class="nav__link" href="#portafolio">Portafolio</a></div>
       <div class="nav__item"><a class="nav__link" href="#servicios">Servicios</a></div>
-      <div class="nav__item"><a class="nav__link" href="#aurora">Aurora</a></div>
       <div class="nav__item"><a class="nav__link" href="#nosotros">Nosotros</a></div>
     </nav>
     <div class="nav__actions">
@@ -246,51 +156,70 @@
   <section class="hero hero--split" data-enter aria-labelledby="hero-h">
     <div class="wrap"><div class="hero-text grid hero__grid">
       <div class="hero__text span-5">
-        <p class="hero__kicker"><span class="dot" aria-hidden="true"></span>Desde Medellín, Colombia</p>
-        <h1 id="hero-h">Software y páginas web para negocios</h1>
-        <p class="hero__lead">Hacemos páginas web, catálogos, tiendas en línea y software de inventario. Venuz Citas, nuestra agenda digital, recibe reservas las 24 horas.</p>
+        <p class="hero__kicker"><span class="dot" aria-hidden="true"></span>Empresa de software en Medellín, Colombia</p>
+        <h1 id="hero-h">Desarrollamos el software de tu negocio</h1>
+        <p class="hero__lead">Diseñamos y programamos páginas web, APIs, software a medida e invitaciones digitales. Y te asesoramos para que elijas bien la tecnología de tu empresa.</p>
         <div class="btn-row">
           <a class="btn btn--primary" href="https://wa.me/573150140881" target="_blank" rel="noopener">Escribir por WhatsApp<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
-          <a class="btn btn--secondary" href="#citas">Ver Venuz Citas</a>
+          <a class="btn btn--secondary" href="#portafolio">Ver portafolio</a>
         </div>
       </div>
-      <div class="hero__media span-6 start-7" role="img" aria-label="La agenda de Venuz Citas con las reservas de diciembre">
-        <div class="stage stage--fade-br"><div class="at-corner" style="--ax:48px;--ay:48px" data-ui-loop>
-          <div class="ui ui-panel ui-calendar" data-ui="calendar" data-start="4" data-end="5" data-month="Dic">
-            <div class="ui-cal__head">
-              <div class="ui-cal__month">Diciembre <span>2026</span></div>
-              <span class="ui-spacer"></span>
-              <span class="ui-chip ui-chip--plain ui-chip--ink" data-cal-range>Dic 4 – 5</span>
-              <span class="ui-cal__nav" aria-hidden="true"><svg class="ui-icon" viewBox="0 0 16 16"><path d="M10 4 6 8l4 4"/></svg></span>
-              <span class="ui-cal__nav" aria-hidden="true"><svg class="ui-icon" viewBox="0 0 16 16"><path d="m6 4 4 4-4 4"/></svg></span>
+      <div class="hero__media span-6 start-7">
+        <div class="studio" data-studio data-status="Publicado en tunegocio.com|API respondiendo en 48 ms|Invitación enviada a 120 invitados|Diagnóstico listo: 3 de 4 pasos">
+          <div class="studio__stage">
+          <div class="studio__editor" aria-hidden="true">
+            <div class="studio__bar">
+              <span class="studio__dots"><i></i><i></i><i></i></span>
+              <span class="studio__tabs"><span class="studio__tab">inicio.html</span><span class="studio__tab">PedidoController.java</span><span class="studio__tab">invitacion.html</span><span class="studio__tab">diagnostico.md</span></span>
             </div>
-            <div class="ui-cal__dow" aria-hidden="true"><span>Lu</span><span>Ma</span><span>Mi</span><span>Ju</span><span>Vi</span><span>Sá</span><span>Do</span></div>
-            <div class="ui-cal__days">
-              <span class="ui-cal__d is-out"><b>30</b></span><span class="ui-cal__d is-today" data-d="1"><b>1</b></span><span class="ui-cal__d" data-d="2"><b>2</b></span><span class="ui-cal__d" data-d="3"><b>3</b></span><span class="ui-cal__d is-start" data-d="4"><b>4</b></span><span class="ui-cal__d is-end" data-d="5"><b>5</b></span><span class="ui-cal__d" data-d="6"><b>6</b></span>
-              <span class="ui-cal__d" data-d="7"><b>7</b></span><span class="ui-cal__d" data-d="8"><b>8</b></span><span class="ui-cal__d" data-d="9"><b>9</b></span><span class="ui-cal__d" data-d="10"><b>10</b></span><span class="ui-cal__d" data-d="11"><b>11</b></span><span class="ui-cal__d is-mark" data-d="12"><b>12</b></span><span class="ui-cal__d" data-d="13"><b>13</b></span>
-              <span class="ui-cal__d" data-d="14"><b>14</b></span><span class="ui-cal__d" data-d="15"><b>15</b></span><span class="ui-cal__d" data-d="16"><b>16</b></span><span class="ui-cal__d" data-d="17"><b>17</b></span><span class="ui-cal__d" data-d="18"><b>18</b></span><span class="ui-cal__d" data-d="19"><b>19</b></span><span class="ui-cal__d" data-d="20"><b>20</b></span>
-              <span class="ui-cal__d" data-d="21"><b>21</b></span><span class="ui-cal__d" data-d="22"><b>22</b></span><span class="ui-cal__d" data-d="23"><b>23</b></span><span class="ui-cal__d" data-d="24"><b>24</b></span><span class="ui-cal__d" data-d="25"><b>25</b></span><span class="ui-cal__d" data-d="26"><b>26</b></span><span class="ui-cal__d" data-d="27"><b>27</b></span>
-              <span class="ui-cal__d" data-d="28"><b>28</b></span><span class="ui-cal__d" data-d="29"><b>29</b></span><span class="ui-cal__d" data-d="30"><b>30</b></span><span class="ui-cal__d" data-d="31"><b>31</b></span><span class="ui-cal__d is-out"><b>1</b></span><span class="ui-cal__d is-out"><b>2</b></span><span class="ui-cal__d is-out"><b>3</b></span>
+            <div class="studio__code">
+              <pre class="studio__file"><span class="ln" data-n="1" style="--i:0"><span class="t">&lt;header</span> <span class="a">class</span>=<span class="s">"nav"</span><span class="t">&gt;</span></span><span class="ln" data-n="2" style="--i:1">  <span class="t">&lt;img</span> <span class="a">src</span>=<span class="s">"logo.svg"</span> <span class="a">alt</span>=<span class="s">"Mi negocio"</span><span class="t">&gt;</span></span><span class="ln" data-n="3" style="--i:2">  <span class="t">&lt;a</span> <span class="a">href</span>=<span class="s">"#pedir"</span><span class="t">&gt;</span>Pedir<span class="t">&lt;/a&gt;</span></span><span class="ln" data-n="4" style="--i:3"><span class="t">&lt;/header&gt;</span></span><span class="ln" data-n="5" style="--i:4"><span class="t">&lt;section</span> <span class="a">class</span>=<span class="s">"hero"</span><span class="t">&gt;</span></span><span class="ln" data-n="6" style="--i:5">  <span class="t">&lt;h1&gt;</span>Lo nuevo de la temporada<span class="t">&lt;/h1&gt;</span></span><span class="ln" data-n="7" style="--i:6">  <span class="t">&lt;p&gt;</span>Envíos a todo el país<span class="t">&lt;/p&gt;</span></span><span class="ln" data-n="8" style="--i:7"><span class="t">&lt;/section&gt;</span></span><span class="ln" data-n="9" style="--i:8"><span class="t">&lt;ul</span> <span class="a">class</span>=<span class="s">"productos"</span><span class="t">&gt;</span>…<span class="t">&lt;/ul&gt;</span></span></pre>
+              <pre class="studio__file"><span class="ln" data-n="1" style="--i:0"><span class="n">@RestController</span></span><span class="ln" data-n="2" style="--i:1"><span class="n">@RequestMapping</span>(<span class="s">"/api/v1/pedidos"</span>)</span><span class="ln" data-n="3" style="--i:2"><span class="k">public class</span> <span class="t">PedidoController</span> {</span><span class="ln" data-n="4" style="--i:3"></span><span class="ln" data-n="5" style="--i:4">  <span class="n">@GetMapping</span>(<span class="s">"/{id}"</span>)</span><span class="ln" data-n="6" style="--i:5">  <span class="k">public</span> <span class="t">Pedido</span> <span class="a">buscar</span>(<span class="n">@PathVariable</span> <span class="k">long</span> id) {</span><span class="ln" data-n="7" style="--i:6">    <span class="k">return</span> servicio.<span class="a">buscar</span>(id);</span><span class="ln" data-n="8" style="--i:7">  }</span><span class="ln" data-n="9" style="--i:8">}</span></pre>
+              <pre class="studio__file"><span class="ln" data-n="1" style="--i:0"><span class="t">&lt;main</span> <span class="a">class</span>=<span class="s">"invitacion"</span><span class="t">&gt;</span></span><span class="ln" data-n="2" style="--i:1">  <span class="t">&lt;p&gt;</span>Nos casamos<span class="t">&lt;/p&gt;</span></span><span class="ln" data-n="3" style="--i:2">  <span class="t">&lt;h1&gt;</span>Valentina &amp; Andrés<span class="t">&lt;/h1&gt;</span></span><span class="ln" data-n="4" style="--i:3">  <span class="t">&lt;time</span> <span class="a">datetime</span>=<span class="s">"2027-02-14"</span><span class="t">&gt;</span></span><span class="ln" data-n="5" style="--i:4">    14 de febrero, 4:00 p. m.</span><span class="ln" data-n="6" style="--i:5">  <span class="t">&lt;/time&gt;</span></span><span class="ln" data-n="7" style="--i:6">  <span class="t">&lt;a</span> <span class="a">href</span>=<span class="s">"#confirmar"</span><span class="t">&gt;</span></span><span class="ln" data-n="8" style="--i:7">    Confirmar asistencia<span class="t">&lt;/a&gt;</span></span><span class="ln" data-n="9" style="--i:8"><span class="t">&lt;/main&gt;</span></span></pre>
+              <pre class="studio__file"><span class="ln" data-n="1" style="--i:0"><span class="k"># Diagnóstico tecnológico</span></span><span class="ln" data-n="2" style="--i:1"></span><span class="ln" data-n="3" style="--i:2"><span class="c">## Lo que hay hoy</span></span><span class="ln" data-n="4" style="--i:3">- Ventas anotadas en un cuaderno</span><span class="ln" data-n="5" style="--i:4">- Pedidos sueltos por WhatsApp</span><span class="ln" data-n="6" style="--i:5"></span><span class="ln" data-n="7" style="--i:6"><span class="c">## Lo que proponemos</span></span><span class="ln" data-n="8" style="--i:7">- [<span class="s">x</span>] Dominio y correo propio</span><span class="ln" data-n="9" style="--i:8">- [ ] Inventario en la nube</span></pre>
             </div>
-            <div class="ui-cal__events">
-              <div class="ui-cal__ev" data-ev="4">
-                <span class="ui-cal__date"><b>4</b><i>Dic</i></span>
-                <span class="ui-cal__evtext"><span class="ui-cal__evtitle">Corte y barba, 3:30 pm</span><span class="ui-cal__evsub">Andrés G. · confirmada por WhatsApp</span></span>
+            <div class="studio__status"><span class="live"></span><b>Listo</b><span data-studio-status>Publicado en tunegocio.com</span></div>
+          </div>
+          <div class="studio__preview" aria-hidden="true">
+            <div class="studio__card pv-web">
+              <span class="studio__label">tunegocio.com</span>
+              <div class="pv-web__nav"><i></i>Mi negocio<span></span></div>
+              <div class="pv-web__hero"><b>Lo nuevo de la temporada</b><small>Envíos a todo el país</small></div>
+              <div class="pv-web__grid"><div style="--c:#f0a48f"></div><div style="--c:#9A87E6"></div><div style="--c:#74c0d1"></div></div>
+            </div>
+            <div class="studio__card pv-api">
+              <span class="studio__label">respuesta</span>
+              <div class="pv-api__req"><b>GET</b>/api/v1/pedidos/1042<span class="pv-api__ok">200</span></div>
+<pre>{
+  <span class="k">"id"</span>: <span class="n">1042</span>,
+  <span class="k">"cliente"</span>: <span class="s">"Laura Mejía"</span>,
+  <span class="k">"estado"</span>: <span class="s">"enviado"</span>,
+  <span class="k">"total"</span>: <span class="n">96000</span>
+}</pre>
+            </div>
+            <div class="studio__card pv-inv">
+              <div class="pv-inv__in">
+                <div class="pv-inv__k">Nos casamos</div>
+                <div class="pv-inv__names">Valentina<br>&amp; Andrés</div>
+                <div class="pv-inv__date">14 de febrero · 4:00 p. m.</div>
+                <span class="pv-inv__btn">Confirmar asistencia</span>
+                <div class="pv-inv__count"><span><b>74</b>días</span><span><b>08</b>horas</span><span><b>21</b>min</span></div>
               </div>
-              <div class="ui-cal__ev" data-ev="5">
-                <span class="ui-cal__date"><b>5</b><i>Dic</i></span>
-                <span class="ui-cal__evtext"><span class="ui-cal__evtitle">Uñas acrílicas, 10:00 am</span><span class="ui-cal__evsub">Laura M. · reservó a las 11:48 pm</span></span>
-              </div>
-              <div class="ui-cal__ev" data-ev="12">
-                <span class="ui-cal__date"><b>12</b><i>Dic</i></span>
-                <span class="ui-cal__evtext"><span class="ui-cal__evtitle">Pestañas pelo a pelo, 2:00 pm</span><span class="ui-cal__evsub">Valentina R. · recordatorio enviado</span></span>
-              </div>
+            </div>
+            <div class="studio__card pv-plan">
+              <span class="studio__label">plan</span>
+              <div class="pv-plan__t">Plan para la ferretería</div>
+              <div class="pv-plan__bar"><i></i></div>
+              <ul><li class="done">Dominio y correo propio</li><li class="done">Página con catálogo</li><li class="done">Equipos con mantenimiento</li><li>Inventario en la nube</li></ul>
             </div>
           </div>
-        </div></div>
-        <div class="ly-float">
-          <div class="ly-float__row"><span class="ly-live">Nueva solicitud de cita</span><span>ahora</span></div>
-          <div class="ly-float__title">Laura quiere reservar uñas acrílicas</div>
+          </div>
+          <div class="studio__chips" role="group" aria-label="Lo que hacemos">
+            <button type="button" class="studio__chip" aria-pressed="true">Páginas web</button>
+            <button type="button" class="studio__chip" aria-pressed="false">APIs</button>
+            <button type="button" class="studio__chip" aria-pressed="false">Invitaciones</button>
+            <button type="button" class="studio__chip" aria-pressed="false">Asesorías</button>
+          </div>
         </div>
       </div>
     </div></div>
@@ -298,75 +227,48 @@
 
   <section class="section" id="citas" aria-labelledby="citas-h">
     <div class="wrap">
-      <div class="grid grid--top">
-        <h2 id="citas-h" class="span-5"><img class="citas-logo" src="assets/brand/venuz-citas-logo.svg" alt="Venuz" width="160" height="40"> Citas, la agenda digital para cualquier negocio con citas</h2>
-        <div class="span-6 start-7 stack-4">
-          <p>Tus clientes reservan solos desde tu link, a cualquier hora. Tú aceptas con un toque y WhatsApp confirma. Sirve para estéticas, barberías, uñas, peluquerías y cualquier negocio que trabaja con citas, con tu logo y tus colores en venuzcitas.com/tunegocio.</p>
-          <p class="t-small muted">15 días gratis, sin tarjeta. Después, desde $49.900 al mes.</p>
-          <a class="link" href="https://venuzcitas.com" target="_blank" rel="noopener">Visitar venuzcitas.com</a>
+      <div class="vz-head">
+        <div>
+          <p class="vz-badge"><span aria-hidden="true"></span>Producto · venuzcitas.com</p>
+          <h2 id="citas-h"><img class="brand-inline" src="assets/brand/venuz-citas-logo.svg" alt="Venuz" width="160" height="40"> Citas, la agenda digital para cualquier negocio con citas</h2>
+        </div>
+        <div class="vz-cta">
+          <a class="btn btn--primary vz-btn" href="https://venuzcitas.com" target="_blank" rel="noopener">Visitar venuzcitas.com<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+          <span class="t-small muted">15 días gratis, sin tarjeta. Después, desde $49.900 al mes.</span>
         </div>
       </div>
-      <div class="ui app fill" role="img" aria-label="Venuz Citas: la lista de solicitudes de cita junto a la conversación de WhatsApp que confirma una cita" data-ui-pause-host>
-        <div class="app__pane app__pane--list">
-          <div class="ui ui-panel ui-win" data-ui="window" data-open="Nueva solicitud" data-work="Aceptando" data-done="Cita aceptada">
-            <div class="ui-win__bar">
-              <span class="ui-dots" aria-hidden="true"><i></i><i></i><i></i></span>
-              <span class="ui-win__crumb">Venuz <i>/</i> <b>Solicitudes</b></span>
-              <span class="ui-spacer"></span>
-            </div>
-            <div class="ui-win__body">
-              <nav class="ui-win__side" aria-hidden="true">
-                <span class="ui-win__nav is-on"><svg class="ui-icon" viewBox="0 0 16 16"><path d="M2.5 9h3l1 1.5h3l1-1.5h3"/><path d="M2.5 9 4 3.5h8L13.5 9v3.5h-11z"/></svg>Solicitudes<em>3</em></span>
-                <span class="ui-win__nav"><svg class="ui-icon" viewBox="0 0 16 16"><circle cx="8" cy="8" r="5.5"/><path d="M8 5v3l2 1.5"/></svg>Hoy<em>9</em></span>
-                <span class="ui-win__nav"><svg class="ui-icon" viewBox="0 0 16 16"><path d="m3.5 8.4 2.8 2.8 6.2-6.4"/></svg>Aceptadas</span>
-                <span class="ui-win__label">Servicios</span>
-                <span class="ui-win__nav"><span class="ui-win__hash">#</span>Uñas</span>
-                <span class="ui-win__nav"><span class="ui-win__hash">#</span>Barbería</span>
-              </nav>
-              <div class="ui-win__main">
-                <div class="ui-win__cols" aria-hidden="true"><span>Cliente</span><span>Servicio</span><span>Estado</span><span>Hora</span></div>
-                <ul class="ui-win__rows">
-                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="1">LM</span><span class="ui-win__who">Laura Mejía</span><span class="ui-win__sub">Uñas acrílicas · Sáb 10:00 a. m.</span><span class="ui-win__st" data-st>Nueva solicitud</span><span class="ui-win__age">2m</span></li>
-                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="3">AG</span><span class="ui-win__who">Andrés Gómez</span><span class="ui-win__sub">Corte y barba · Vie 3:30 p. m.</span><span class="ui-win__st" data-st>Nueva solicitud</span><span class="ui-win__age">9m</span></li>
-                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="4">VR</span><span class="ui-win__who">Valentina Ríos</span><span class="ui-win__sub">Pestañas · Sáb 2:00 p. m.</span><span class="ui-win__st" data-st>Nueva solicitud</span><span class="ui-win__age">14m</span></li>
-                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="2">CP</span><span class="ui-win__who">Camila Pérez</span><span class="ui-win__sub">Manicure semipermanente</span><span class="ui-win__st is-you" data-st>Pide otro horario</span><span class="ui-win__age">20m</span></li>
-                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="5">JO</span><span class="ui-win__who">Juliana Ortiz</span><span class="ui-win__sub">Limpieza facial · Vie 11:00</span><span class="ui-win__st is-done" data-st>Cita aceptada</span><span class="ui-win__age">1h</span></li>
-                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="3">SM</span><span class="ui-win__who">Santiago Mora</span><span class="ui-win__sub">Corte clásico · Vie 5:00</span><span class="ui-win__st is-done" data-st>Cita aceptada</span><span class="ui-win__age">1h</span></li>
-                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="1">DL</span><span class="ui-win__who">Daniela López</span><span class="ui-win__sub">Pedicure spa · Sáb 9:00</span><span class="ui-win__st is-done" data-st>Cita aceptada</span><span class="ui-win__age">2h</span></li>
-                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="4">MC</span><span class="ui-win__who">Mariana Castro</span><span class="ui-win__sub">Cejas con henna · Sáb 11:30</span><span class="ui-win__st is-done" data-st>Cita aceptada</span><span class="ui-win__age">3h</span></li>
-                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="2">FR</span><span class="ui-win__who">Felipe Restrepo</span><span class="ui-win__sub">Barba con toalla caliente</span><span class="ui-win__st is-done" data-st>Cita aceptada</span><span class="ui-win__age">5h</span></li>
-                </ul>
-              </div>
-            </div>
-          </div>
+
+      <div class="vz-tabs" data-vz-tabs>
+        <div class="vz-tabs__list" role="group" aria-label="Lo que hace Venuz Citas">
+          <button class="vz-tab is-on" type="button" aria-pressed="true">
+            <span class="vz-tab__head"><span class="vz-tab__i">01</span><span class="vz-tab__t">Solicitudes que aceptas con un toque</span></span>
+            <span class="vz-tab__d"><span class="vz-tab__in">Tus clientes reservan desde venuzcitas.com/tunegocio a cualquier hora. Aceptas, rechazas o propones otro horario, y WhatsApp les confirma.</span></span>
+          </button>
+          <button class="vz-tab" type="button" aria-pressed="false">
+            <span class="vz-tab__head"><span class="vz-tab__i">02</span><span class="vz-tab__t">La agenda del día, por profesional</span></span>
+            <span class="vz-tab__d"><span class="vz-tab__in">Cada cita en el color de quien atiende, sin citas cruzadas. Agendas a quien llega al local y mueves cualquier cita.</span></span>
+          </button>
+          <button class="vz-tab" type="button" aria-pressed="false">
+            <span class="vz-tab__head"><span class="vz-tab__i">03</span><span class="vz-tab__t">La semana completa de un vistazo</span></span>
+            <span class="vz-tab__d"><span class="vz-tab__in">Las citas de cada día y el valor estimado de la semana, para planear turnos y saber cómo viene el negocio.</span></span>
+          </button>
+          <button class="vz-tab" type="button" aria-pressed="false">
+            <span class="vz-tab__head"><span class="vz-tab__i">04</span><span class="vz-tab__t">Horario y bloqueos</span></span>
+            <span class="vz-tab__d"><span class="vz-tab__in">Defines tus horas de atención y bloqueas almuerzos, vacaciones o días libres. Tus clientes solo ven horas libres.</span></span>
+          </button>
+          <button class="vz-tab" type="button" aria-pressed="false">
+            <span class="vz-tab__head"><span class="vz-tab__i">05</span><span class="vz-tab__t">Ingresos, servicios y equipo</span></span>
+            <span class="vz-tab__d"><span class="vz-tab__in">Lo que facturaste hoy, en la semana y en el mes, tus gastos y tu balance, en Android, iPhone y computador.</span></span>
+          </button>
         </div>
-        <div class="app__pane app__pane--open" data-ui-loop>
-          <div class="ui ui-panel ui-chat" data-ui="chat">
-            <div class="ui-head">
-              <span class="ui-agent" aria-hidden="true"></span>
-              <div class="ui-title">WhatsApp · Laura Mejía</div>
-              <span class="ui-chat__online">En línea</span>
-              <span class="ui-spacer"></span>
-            </div>
-            <div class="ui-chat__body">
-              <div class="ui-chat__day">Hoy, 11:47 p. m.</div>
-              <div class="ui-msg ui-msg--me" data-chat-q><span class="ui-msg__text">Hola, acabo de pedir cita para uñas acrílicas el sábado a las 10.</span></div>
-              <div class="ui-msg ui-msg--bot" data-chat-a>
-                <span class="ui-agent ui-msg__av" aria-hidden="true"></span>
-                <span class="ui-msg__col">
-                  <span class="ui-chat__typing" aria-hidden="true"><i></i><i></i><i></i></span>
-                  <span class="ui-chat__answer">Hola Laura, tu cita quedó <b>confirmada para el sábado 5 a las 10:00 a. m.</b> Te esperamos.</span>
-                  <span class="ui-chat__srcs"><span class="ui-chat__src"><svg class="ui-icon" viewBox="0 0 16 16"><circle cx="8" cy="8" r="5.5"/><path d="M8 5v3l2 1.5"/></svg>Recordatorio automático</span></span>
-                </span>
-              </div>
-              <div class="ui-msg ui-msg--me"><span class="ui-msg__text">Perfecto, gracias. Allá estaré.</span></div>
-              <div class="ui-chat__day">Viernes, 10:00 a. m.</div>
-              <div class="ui-msg ui-msg--bot">
-                <span class="ui-agent ui-msg__av" aria-hidden="true"></span>
-                <span class="ui-msg__col"><span class="ui-chat__answer">Hola Laura, te recordamos tu cita de mañana, sábado 5, a las 10:00 a. m. Te esperamos.</span></span>
-              </div>
-            </div>
-            <div class="ui-chat__input"><span class="ui-chat__ph">Escribe un mensaje</span><span class="ui-chat__send" aria-hidden="true"><svg viewBox="0 0 16 16" width="14" height="14"><path d="M8 13V3.5M3.8 7.5 8 3.3l4.2 4.2" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+        <div class="vz-tabs__frame">
+          <span class="vz-theme" aria-live="polite" data-vz-theme>Tema Paper Cream</span>
+          <div class="vz-screen">
+          <picture><source media="(max-width: 639px)" srcset="assets/venuz/movil-solicitudes-papel.webp"><img class="vz-shot is-on" src="assets/venuz/pc-solicitudes-papel.webp" alt="Venuz Citas: solicitudes por responder con el tiempo que les queda" width="1600" height="1000" data-theme="Tema Paper Cream"></picture>
+          <picture><source media="(max-width: 639px)" srcset="assets/venuz/movil-dia-estetica.webp"><img class="vz-shot" loading="lazy" src="assets/venuz/pc-dia-estetica.webp" alt="Venuz Citas: agenda del día con las citas de cada profesional en su color" width="1600" height="1000" data-theme="Tema Violet"></picture>
+          <picture><source media="(max-width: 639px)" srcset="assets/venuz/movil-semana-barberia.webp"><img class="vz-shot" loading="lazy" src="assets/venuz/pc-semana-barberia.webp" alt="Venuz Citas: la semana con las citas de cada día" width="1600" height="1000" data-theme="Tema Net Blue"></picture>
+          <picture><source media="(max-width: 639px)" srcset="assets/venuz/movil-horario-neutro.webp"><img class="vz-shot" loading="lazy" src="assets/venuz/pc-horario-neutro.webp" alt="Venuz Citas: horario de atención por día y bloqueos" width="1600" height="1000" data-theme="Tema Neutral White"></picture>
+          <picture><source media="(max-width: 639px)" srcset="assets/venuz/movil-negocio-papel.webp"><img class="vz-shot" loading="lazy" src="assets/venuz/pc-negocio-papel.webp" alt="Venuz Citas: ingresos, servicios y profesionales del negocio" width="1600" height="1000" data-theme="Tema Paper Cream"></picture>
           </div>
         </div>
       </div>
@@ -375,45 +277,169 @@
 
   <section class="section" id="aurora" aria-labelledby="aurora-h">
     <div class="wrap">
-      <div class="grid grid--top">
-        <div class="span-5">
-          <h2 id="aurora-h">Aurora, un reproductor gratis y de código abierto</h2>
-          <p class="t-lead" style="margin-top:var(--s-5)">Música y video en una sola app que cambia de color con cada canción. Trae tu mezcla del día, letras sincronizadas y ecualizador.</p>
-          <ul class="facts-list">
-            <li><span class="ic-row"><img class="ic ic-24 ic-land" src="assets/icons/android.svg" loading="lazy" alt="" width="24" height="14"><img class="ic ic-24" src="assets/icons/windows.svg" loading="lazy" alt="" width="24" height="24"><img class="ic ic-24" src="assets/icons/linux-tux.svg" loading="lazy" alt="" width="20" height="24"></span>Para Android, Windows y Linux</li>
-            <li><span class="ic-row"><img class="ic ic-24 ic-ink" src="assets/icons/github.svg" loading="lazy" alt="" width="24" height="23"></span>Código abierto en GitHub, versión 0.4.0</li>
-            <li><span class="ic-row" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="8" cy="8" r="4"/><circle cx="16" cy="8" r="4"/><circle cx="12" cy="15" r="4"/></svg></span>12 temas de color</li>
-          </ul>
-          <p style="margin-top:var(--s-5)"><a class="link" href="https://github.com/lial97/proyecto-aurora-app/releases/tag/v0.4.0" target="_blank" rel="noopener">Descargar Aurora v0.4.0</a></p>
+      <div class="au" data-au>
+        <div class="au__left">
+          <p class="au__tag"><span aria-hidden="true"></span>Código abierto // v0.5.0</p>
+          <h2 class="au__title" id="aurora-h"><img src="assets/aurora/aurora-icono-app.svg" alt="" width="56" height="56">Aurora<br><span>Música<br>y video</span></h2>
+          <div class="au__phones" aria-hidden="true">
+            <img class="au__phone is-on" src="assets/aurora/movil-rockola.webp" alt="" width="300" height="645" loading="lazy">
+            <img class="au__phone" data-src="assets/aurora/movil-bosque.webp" alt="" width="300" height="645">
+            <img class="au__phone" data-src="assets/aurora/movil-casete.webp" alt="" width="300" height="645">
+            <img class="au__phone" data-src="assets/aurora/movil-estadio.webp" alt="" width="300" height="645">
+          </div>
+          <div class="au__foot">
+            <p>Música y video en una sola app, gratis y de código abierto, para Android, Windows y Linux.</p>
+            <div class="au__links"><a class="au__dl" href="https://lial97.github.io/proyecto-aurora-app/" target="_blank" rel="noopener">Ver la página de Aurora<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 9 9 3M4 3h5v5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a><a class="au__dl" href="https://github.com/lial97/proyecto-aurora-app/releases/latest" target="_blank" rel="noopener">Descargar en GitHub<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 9 9 3M4 3h5v5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
+          </div>
         </div>
-        <div class="frame frame--split span-6 start-7" data-visual data-fx="grain-gradient" data-fx-seed="7" role="img" aria-label="Aurora reproduciendo una canción con la letra sincronizada">
-          <div class="stage stage--fade-br"><div class="at-rise fit" style="--fit-max:520px;--ax:56px;--ay:56px">
-            <div class="player">
-              <div class="player__art"><div class="player__eq" aria-hidden="true"><i style="height:40%"></i><i style="height:75%"></i><i style="height:55%"></i><i style="height:95%"></i><i style="height:60%"></i><i style="height:30%"></i><i style="height:70%"></i></div></div>
-              <div class="player__meta"><div><div class="player__title">Mezcla del día</div><div class="player__artist">Canción 3 de 24</div></div><span class="player__tag">Tema Atardecer</span></div>
-              <div class="player__bar"><i></i></div>
-              <div class="player__time"><span>1:38</span><span>3:52</span></div>
-              <div class="player__lyrics"><span>Letra sincronizada</span><span class="is-now">la línea que suena ahora se ilumina</span><span>y la siguiente espera su turno</span><span>mientras el color sigue a la canción</span></div>
-            </div>
-          </div></div>
+        <div class="au__right">
+          <div class="au__bloom" aria-hidden="true"><i class="au__orb au__orb--1"></i><i class="au__orb au__orb--2"></i><i class="au__orb au__orb--3"></i></div>
+          <div class="au__grain" aria-hidden="true"></div>
+          <div class="au__rows">
+            <article class="au__row is-on" tabindex="0" data-c1="#c8202f" data-c2="#f2c9a0">
+              <div class="au__row-top"><span>Tema Rockola</span><span class="au__idx">01 ↗</span></div>
+              <h3>12 temas que cambian toda la app</h3>
+              <p>Cada tema trae su paleta, sus fuentes y su forma de portada: el vinilo de Rockola, la cinta de Casete, las curvas de Bosque.</p>
+            </article>
+            <article class="au__row" tabindex="0" data-c1="#e08a3c" data-c2="#1f6b43">
+              <div class="au__row-top"><span>Tema Bosque</span><span class="au__idx">02 ↗</span></div>
+              <h3>Tu mezcla de hoy</h3>
+              <p>Cada día, 25 canciones según los géneros y artistas que más escuchas. Si te gusta se guarda; si no, mañana llega otra.</p>
+            </article>
+            <article class="au__row" tabindex="0" data-c1="#e8b33a" data-c2="#1f5c55">
+              <div class="au__row-top"><span>Tema Casete</span><span class="au__idx">03 ↗</span></div>
+              <h3>Letras sincronizadas y ecualizador</h3>
+              <p>La línea que suena se ilumina, con modo karaoke. Ajusta el sonido con el ecualizador y arma tus listas.</p>
+            </article>
+            <article class="au__row" tabindex="0" data-c1="#e5384f" data-c2="#2b4fd6">
+              <div class="au__row-top"><span>Tema Estadio</span><span class="au__idx">04 ↗</span></div>
+              <h3>Música y video en una sola app</h3>
+              <p>Reproduce tus videos en modo cine, con notificación, pantalla de bloqueo y widgets en Android.</p>
+            </article>
+          </div>
         </div>
       </div>
     </div>
   </section>
 
+  <section class="section" id="portafolio" aria-labelledby="portafolio-h">
+    <div class="wrap">
+      <div class="grid grid--top">
+        <h2 id="portafolio-h" class="span-6">Portafolio. <span class="muted">Proyectos que hemos construido.</span></h2>
+        <p class="span-5 start-8">Sistemas para organizaciones, bots para comunidades, tiendas en línea e invitaciones digitales. Pasa el cursor o toca una carpeta para abrirla.</p>
+      </div>
+      <div class="folders">
+        <article class="folder" tabindex="0" role="button" aria-expanded="false" aria-label="SIRB, sistema de registro parroquial">
+          <div class="folder__shell">
+            <div class="folder__pocket"><div class="folder__holo holo-1"></div><span class="folder__badge">Web + API</span></div>
+            <div class="folder__object" aria-hidden="true">
+              <svg viewBox="0 0 180 180"><defs><linearGradient id="fo-paper" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fffdf8"/><stop offset="1" stop-color="#efe7d8"/></linearGradient></defs>
+                <rect x="34" y="12" width="112" height="152" rx="8" fill="url(#fo-paper)" stroke="#d6cbb6" stroke-width="1.5"/>
+                <rect x="34" y="12" width="112" height="30" rx="8" fill="#256f82"/><rect x="34" y="34" width="112" height="8" fill="#256f82"/>
+                <text x="90" y="32" fill="#fff" font-family="monospace" font-size="9" font-weight="bold" text-anchor="middle" letter-spacing="1">PARTIDA</text>
+                <path d="M90 52v22M81 61h18" stroke="#9A87E6" stroke-width="4" stroke-linecap="round"/>
+                <rect x="50" y="86" width="80" height="5" rx="2.5" fill="#d9cfbd"/><rect x="50" y="98" width="64" height="5" rx="2.5" fill="#d9cfbd"/><rect x="50" y="110" width="72" height="5" rx="2.5" fill="#d9cfbd"/>
+                <circle cx="118" cy="142" r="13" fill="none" stroke="#F0A48F" stroke-width="3"/><path d="m112 142 4 4 8-8" fill="none" stroke="#F0A48F" stroke-width="3" stroke-linecap="round"/>
+                <path d="M50 146h40" stroke="#2a2115" stroke-width="1.5" stroke-linecap="round"/></svg>
+            </div>
+            <div class="folder__front">
+              <div class="folder__face folder__face--teal">
+                <span class="folder__tab">01 / Sistema</span>
+                <div class="folder__body">
+                  <div class="folder__tags"><span>Spring Boot</span><span>Angular</span></div>
+                  <h3>SIRB</h3>
+                  <p>Registro parroquial: partidas de bautismo, confirmación y matrimonio en un solo sistema.</p>
+                </div>
+              </div>
+              <svg class="folder__rim" viewBox="0 0 340 300" preserveAspectRatio="none" aria-hidden="true"><path d="M1,25 C1,12 10,1 22,1 L124,1 C138,1 144,7 152,19 L160,31 C167,41 175,46 189,46 L318,46 C330,46 339,57 339,71" fill="none" stroke="rgba(255,255,255,.55)" stroke-width="1.5" stroke-linecap="round"/></svg>
+            </div>
+          </div>
+        </article>
 
+        <article class="folder folder--link" aria-label="Luna Bot, bot de Discord">
+          <div class="folder__shell">
+            <div class="folder__pocket"><div class="folder__holo holo-2"></div><span class="folder__badge" style="left:14px;right:auto">Bot</span></div>
+            <div class="folder__object" aria-hidden="true">
+              <svg viewBox="0 0 180 180"><defs><radialGradient id="fo-moon" cx=".38" cy=".35" r=".7"><stop offset="0" stop-color="#fdfbf3"/><stop offset=".6" stop-color="#e3dccb"/><stop offset="1" stop-color="#a99f8b"/></radialGradient></defs>
+                <circle cx="96" cy="78" r="62" fill="url(#fo-moon)"/>
+                <circle cx="74" cy="60" r="11" fill="#cfc6b2" opacity=".7"/><circle cx="116" cy="96" r="15" fill="#cfc6b2" opacity=".6"/><circle cx="110" cy="52" r="6" fill="#cfc6b2" opacity=".7"/>
+                <rect x="14" y="108" width="104" height="52" rx="14" fill="#1e1f2b"/><path d="M34 160l-6 14 18-14z" fill="#1e1f2b"/>
+                <text x="28" y="130" fill="#b39ff0" font-family="monospace" font-size="12" font-weight="bold">/música</text>
+                <rect x="28" y="140" width="64" height="5" rx="2.5" fill="#4a4c5e"/></svg>
+            </div>
+            <div class="folder__front">
+              <div class="folder__face folder__face--ink folder__face--right">
+                <span class="folder__tab">02 / Comunidad</span>
+                <div class="folder__body">
+                  <div class="folder__tags"><span>Python</span><span>Discord</span></div>
+                  <h3>Luna Bot</h3>
+                  <p>Bot para la comunidad Hijos de la Luna: moderación, música y herramientas de EVE Online.</p>
+                  <a class="folder__link" href="https://lunabotdiscord.com/" target="_blank" rel="noopener">lunabotdiscord.com<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 9 9 3M4 3h5v5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+                </div>
+              </div>
+              <svg class="folder__rim" viewBox="0 0 340 300" preserveAspectRatio="none" aria-hidden="true"><path d="M1,71 C1,57 10,46 22,46 L151,46 C165,46 173,41 180,31 L188,19 C196,7 202,1 216,1 L318,1 C330,1 339,12 339,25" fill="none" stroke="rgba(255,255,255,.35)" stroke-width="1.5" stroke-linecap="round"/></svg>
+            </div>
+          </div>
+        </article>
+
+        <article class="folder" tabindex="0" role="button" aria-expanded="false" aria-label="Velour, tienda en línea con inventario y contabilidad, en construcción">
+          <div class="folder__shell">
+            <div class="folder__pocket"><div class="folder__holo holo-3"></div><span class="folder__badge">Tienda</span></div>
+            <div class="folder__object" aria-hidden="true">
+              <svg viewBox="0 0 180 180"><defs><linearGradient id="fo-bag" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff5c9a"/><stop offset="1" stop-color="#a8174f"/></linearGradient></defs>
+                <path d="M66 52c0-16 10-28 24-28s24 12 24 28" fill="none" stroke="#2a1630" stroke-width="7" stroke-linecap="round"/>
+                <path d="M36 50h108l-8 116H44z" fill="url(#fo-bag)"/><path d="M36 50h108l-2 18H38z" fill="#2a1630" opacity=".25"/>
+                <text x="90" y="112" fill="#f6eff1" font-family="Georgia, serif" font-size="22" font-style="italic" text-anchor="middle">Velour</text>
+                <g transform="rotate(14 136 128)"><rect x="118" y="116" width="46" height="26" rx="5" fill="#f6eff1"/><circle cx="125" cy="129" r="3" fill="#2a1630"/><text x="146" y="133" fill="#2a1630" font-family="monospace" font-size="9" font-weight="bold" text-anchor="middle">-20%</text></g></svg>
+            </div>
+            <div class="folder__front">
+              <div class="folder__face folder__face--plum">
+                <span class="folder__tab">03 / Comercio</span>
+                <div class="folder__body">
+                  <div class="folder__tags"><span class="is-wip">En construcción</span><span>Inventario</span></div>
+                  <h3>Velour</h3>
+                  <p>Tienda en línea de ropa y maquillaje, con inventario y contabilidad en el mismo software.</p>
+                </div>
+              </div>
+              <svg class="folder__rim" viewBox="0 0 340 300" preserveAspectRatio="none" aria-hidden="true"><path d="M1,25 C1,12 10,1 22,1 L124,1 C138,1 144,7 152,19 L160,31 C167,41 175,46 189,46 L318,46 C330,46 339,57 339,71" fill="none" stroke="rgba(255,255,255,.4)" stroke-width="1.5" stroke-linecap="round"/></svg>
+            </div>
+          </div>
+        </article>
+
+        <article class="folder" tabindex="0" role="button" aria-expanded="false" aria-label="Invitaciones digitales">
+          <div class="folder__shell">
+            <div class="folder__pocket"><div class="folder__holo holo-4"></div><span class="folder__badge" style="left:14px;right:auto">Web</span></div>
+            <div class="folder__object" aria-hidden="true">
+              <svg viewBox="0 0 180 180">
+                <rect x="20" y="70" width="140" height="94" rx="8" fill="#e9dfd2"/>
+                <g transform="rotate(-6 90 70)"><rect x="40" y="18" width="100" height="112" rx="6" fill="#fffdf8" stroke="#e0d4c2" stroke-width="1.5"/>
+                  <text x="90" y="46" fill="#9a6a4f" font-family="monospace" font-size="8" letter-spacing="2" text-anchor="middle">NOS CASAMOS</text>
+                  <text x="90" y="70" fill="#4a2040" font-family="Georgia, serif" font-size="17" font-style="italic" text-anchor="middle">V &amp; A</text>
+                  <rect x="60" y="82" width="60" height="4" rx="2" fill="#e6d6dd"/><rect x="56" y="98" width="68" height="16" rx="8" fill="#4a2040"/></g>
+                <path d="M20 78l70 50 70-50v80a6 6 0 0 1-6 6H26a6 6 0 0 1-6-6z" fill="#f3ebe1"/><path d="M20 164l56-46M160 164l-56-46" stroke="#e0d4c2" stroke-width="1.5"/>
+                <circle cx="90" cy="126" r="10" fill="#c8527c"/><path d="M86 125.5a2.6 2.6 0 0 1 4-2.4 2.6 2.6 0 0 1 4 2.4c0 2.4-4 4.6-4 4.6s-4-2.2-4-4.6z" fill="#fff"/></svg>
+            </div>
+            <div class="folder__front">
+              <div class="folder__face folder__face--right">
+                <span class="folder__tab">04 / Eventos</span>
+                <div class="folder__body">
+                  <div class="folder__tags"><span>Bodas</span><span>Quince años</span></div>
+                  <h3>Invitaciones digitales</h3>
+                  <p>Una página para tu evento: fecha, mapa del lugar, música y confirmación de asistencia.</p>
+                </div>
+              </div>
+              <svg class="folder__rim" viewBox="0 0 340 300" preserveAspectRatio="none" aria-hidden="true"><path d="M1,71 C1,57 10,46 22,46 L151,46 C165,46 173,41 180,31 L188,19 C196,7 202,1 216,1 L318,1 C330,1 339,12 339,25" fill="none" stroke="rgba(255,255,255,.55)" stroke-width="1.5" stroke-linecap="round"/></svg>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
 
   <section class="section" id="hecho" data-moment="letters-assemble" aria-labelledby="hecho-h">
     <div class="wrap">
       <h2 class="mo-la__type" id="hecho-h">Tecnología hecha en Medellín</h2>
-      <p class="mo-la__sub">Venuz Citas y Aurora se diseñan y se programan aquí, de la primera línea de código a la publicación.</p>
-      <ul class="platforms" aria-label="Plataformas donde funcionan nuestros productos">
-        <li><span class="ic-tile ic-tile--40"><img class="ic ic-28 ic-land" src="assets/icons/android.svg" alt="" width="40" height="23" loading="lazy"></span>Android</li>
-        <li><span class="ic-tile ic-tile--40"><img class="ic ic-28" src="assets/icons/windows.svg" alt="" width="40" height="40" loading="lazy"></span>Windows</li>
-        <li><span class="ic-tile ic-tile--40"><img class="ic ic-28" src="assets/icons/linux-tux.svg" alt="" width="34" height="40" loading="lazy"></span>Linux</li>
-        <li><span class="ic-tile ic-tile--40"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg></span>Web</li>
-        <li><span class="ic-tile ic-tile--40"><img class="ic ic-28" src="assets/icons/whatsapp.svg" alt="" width="40" height="40" loading="lazy"></span>WhatsApp</li>
-      </ul>
+      <p class="mo-la__sub">Venuz Citas, Aurora y cada proyecto del portafolio se diseñan y se programan aquí, de la primera línea de código a la publicación.</p>
     </div>
   </section>
 
@@ -435,100 +461,117 @@
           <div class="panel tools-panel"><div class="dg" data-dg-still data-diagram='{"layout": "hub", "alt": "Venuz Software trabaja con Java, Kotlin, Spring Boot, PostgreSQL, Docker y GitHub.", "center": {"label": "Venuz", "icon": "ui:code"}, "spokes": [{"label": "Java", "icon": "java"}, {"label": "Kotlin", "icon": "kotlin"}, {"label": "Spring Boot", "icon": "spring"}, {"label": "PostgreSQL", "icon": "postgres"}, {"label": "Docker", "icon": "docker"}, {"label": "GitHub", "icon": "github"}]}'></div></div>
         </div>
       </div>
-      <h3 class="t-card steps-head">Así trabajamos, en 4 pasos</h3>
-      <ol class="steps-list">
-        <li><h3>Conversación inicial</h3><p>Escuchamos cómo vendes y qué te quita tiempo, y proponemos una solución concreta.</p></li>
-        <li><h3>Boceto del diseño</h3><p>Ves y corriges cómo se verá tu página o tu software antes de escribir código.</p></li>
-        <li><h3>Construcción por partes</h3><p>Avances cortos que puedes probar en tu celular y en tu computador.</p></li>
-        <li><h3>Publicación y soporte</h3><p>Lo ponemos en marcha y seguimos cerca para ajustarlo cuando tu negocio cambie.</p></li>
-      </ol>
+      <div class="flow" data-flow>
+        <div class="flow__head">
+          <span class="flow__status"><span class="flow__led" aria-hidden="true"></span><span data-flow-status>Fase 01 · Entendemos tu negocio</span></span>
+          <h3 class="flow__title">Así trabajamos, en 4 pasos</h3>
+        </div>
+        <div class="flow__card">
+          <div class="flow__stage" data-flow-stage>
+            <canvas class="flow__canvas" aria-hidden="true"></canvas>
+            <span class="flow__badge" data-flow-badge>01 // Conversación · Requisitos</span>
+            <span class="flow__hint">Arrastra para girar</span>
+            <span class="flow__dots" aria-hidden="true"><i class="is-on"></i><i></i><i></i><i></i></span>
+          </div>
+          <div class="flow__side">
+            <div class="flow__bar"><span data-flow-thought>Escuchando cómo funciona tu negocio…</span><span class="flow__count" data-flow-count>01 / 04</span></div>
+            <ol class="flow__list" role="group" aria-label="Pasos del proceso">
+            <li><button class="flow__step is-on" type="button" aria-pressed="true">
+              <span class="flow__top"><span class="flow__dot" aria-hidden="true"></span><span class="flow__n">01</span><span class="flow__t">Conversación inicial</span><span class="flow__tag">Idea · Requisitos</span></span>
+              <span class="flow__p" data-text="Escuchamos cómo vendes y qué te quita tiempo, y proponemos una solución concreta.">Escuchamos cómo vendes y qué te quita tiempo, y proponemos una solución concreta.</span>
+            </button></li>
+            <li><button class="flow__step" type="button" aria-pressed="false">
+              <span class="flow__top"><span class="flow__dot" aria-hidden="true"></span><span class="flow__n">02</span><span class="flow__t">Boceto del diseño</span><span class="flow__tag">Diseño · Prototipo</span></span>
+              <span class="flow__p" data-text="Ves y corriges cómo se verá tu página o tu software antes de escribir código.">Ves y corriges cómo se verá tu página o tu software antes de escribir código.</span>
+            </button></li>
+            <li><button class="flow__step" type="button" aria-pressed="false">
+              <span class="flow__top"><span class="flow__dot" aria-hidden="true"></span><span class="flow__n">03</span><span class="flow__t">Construcción por partes</span><span class="flow__tag">Código · Entregas</span></span>
+              <span class="flow__p" data-text="Avances cortos que puedes probar en tu celular y en tu computador.">Avances cortos que puedes probar en tu celular y en tu computador.</span>
+            </button></li>
+            <li><button class="flow__step" type="button" aria-pressed="false">
+              <span class="flow__top"><span class="flow__dot" aria-hidden="true"></span><span class="flow__n">04</span><span class="flow__t">Publicación y soporte</span><span class="flow__tag">Lanzamiento · Soporte</span></span>
+              <span class="flow__p" data-text="Lo ponemos en marcha y seguimos cerca para ajustarlo cuando tu negocio cambie.">Lo ponemos en marcha y seguimos cerca para ajustarlo cuando tu negocio cambie.</span>
+            </button></li>
+            </ol>
+            <div class="flow__sum"><span class="flow__sum-k">Resultado · Sin sorpresas</span><p>Entiendes cada avance, pruebas tu software en cada etapa y lanzas con acompañamiento real.</p></div>
+          </div>
+        </div>
+      </div>
     </div>
   </section>
 
-  <section class="section g2" id="servicios" aria-labelledby="servicios-h">
+  <section class="section" id="servicios" aria-labelledby="servicios-h">
     <div class="wrap">
-      <div class="group">
-        <div class="section-head">
-          <h2 id="servicios-h">Servicios para tu negocio. <span class="muted">Del diseño a la puesta en marcha.</span></h2>
-        </div>
-        <div class="grid">
-          <article class="card card--row card--open span-6">
-            <h3>Páginas web y catálogos</h3>
-            <p>Un sitio claro con tus productos, precios y fotos, que tus clientes encuentran en Google y abren bien en el celular.</p>
-            <div class="panel"><div class="stage stage--fade-b"><div class="at-rise to-edge" style="--w:400px;--ax:max(24px, 50% - 200px);--ay:48px;--ay-sm:16px">
-              <div class="ui ui-panel ui-search" data-ui="search">
-                <div class="ui-search__field">
-                  <svg class="ui-icon" viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.5"/><path d="m10.5 10.5 3 3"/></svg>
-                  <span class="ui-search__q"><span data-search-q>aretes de plata</span><i class="ui-search__caret"></i></span>
-                </div>
-                <div class="ui-search__group">Catálogo</div>
-                <ul class="ui-search__list" data-search-list>
-                  <li class="ui-search__row is-sel"><span class="ui-search__ico"><svg class="ui-icon" viewBox="0 0 16 16"><circle cx="8" cy="8" r="4.5"/></svg></span><span class="ui-search__t"><b>Aretes</b> argolla <b>de plata</b> 925</span><span class="ui-search__m">$85.000</span></li>
-                  <li class="ui-search__row"><span class="ui-search__ico"><svg class="ui-icon" viewBox="0 0 16 16"><circle cx="8" cy="8" r="4.5"/></svg></span><span class="ui-search__t"><b>Aretes</b> topo con circón</span><span class="ui-search__m">$62.000</span></li>
-                  <li class="ui-search__row"><span class="ui-search__ico"><svg class="ui-icon" viewBox="0 0 16 16"><circle cx="8" cy="8" r="4.5"/></svg></span><span class="ui-search__t">Juego collar y <b>aretes</b></span><span class="ui-search__m">$140.000</span></li>
-                </ul>
-              </div>
-            </div></div></div>
-          </article>
-          <article class="card card--row card--open span-6">
-            <h3>Tiendas en línea a tu medida</h3>
-            <p>Una tienda a la medida de tu marca: el cliente elige, paga o te escribe, y el pedido te llega por WhatsApp.</p>
-            <div class="panel"><div class="stage stage--fade-b"><div class="at-rise fit" style="--fit-max:400px;--ax:max(24px, 50% - 200px);--ay:calc(100% - 180px);--ay-sm:calc(100% - 180px)" data-ui-loop>
-              <div class="ui ui-notify" data-ui="notify">
-                <ul class="ui-notify__list" data-notify-list>
-                  <li class="ui-note"><span class="ui-note__ico"><img class="ic ic-20" src="assets/icons/whatsapp.svg" loading="lazy" alt="" width="20" height="20"></span><span class="ui-note__text"><span class="ui-note__title">Pedido nuevo #1042<time>ahora</time></span><span class="ui-note__body">2 camisetas talla M, envío a Envigado</span></span><span class="ui-btn ui-btn--sm ui-note__btn">Ver</span></li>
-                  <li class="ui-note"><span class="ui-note__ico"><svg class="ui-icon" viewBox="0 0 16 16"><path d="m3.5 8.4 2.8 2.8 6.2-6.4"/></svg></span><span class="ui-note__text"><span class="ui-note__title">Pago recibido #1041<time>8m</time></span><span class="ui-note__body">$96.000 por transferencia</span></span></li>
-                  <li class="ui-note"><span class="ui-note__ico"><svg class="ui-icon" viewBox="0 0 16 16"><path d="M2.5 5.5h11v7h-11z"/><path d="M5 5.5V4h6v1.5"/></svg></span><span class="ui-note__text"><span class="ui-note__title">Pedido enviado #1039<time>1h</time></span><span class="ui-note__body">Guía de envío compartida</span></span></li>
-                </ul>
-              </div>
-            </div></div></div>
-          </article>
-        </div>
+      <div class="grid grid--top">
+        <h2 id="servicios-h" class="span-6">Servicios para tu negocio. <span class="muted">Tecnología que funciona todos los días.</span></h2>
+        <p class="span-5 start-8">Además de desarrollar software, te acompañamos con lo que tu empresa necesita para trabajar: buenas decisiones, una marca propia en internet y equipos en buen estado.</p>
       </div>
-      <div class="grid">
-        <article class="card card--row card--open span-6">
-          <h3>Software de inventario</h3>
-          <p>Software para saber qué tienes en bodega, qué se vendió hoy y qué toca pedir antes de que se acabe.</p>
-          <div class="panel"><div class="stage stage--fade-b"><div class="at-rise to-edge" style="--w:400px;--ax:max(24px, 50% - 200px);--ay:48px;--ay-sm:16px">
-            <div class="ui ui-panel ui-stat" data-ui="stat" data-from="312" data-to="348" data-suffix="" data-ui-opts='{"fill":true}'>
-              <div class="ui-stat__head">
-                <div class="ui-stat__top">
-                  <span class="ui-stat__label">Unidades vendidas</span>
-                  <span class="ui-stat__range">Últimos 14 días<svg class="ui-icon" viewBox="0 0 16 16" aria-hidden="true"><path d="m4.5 6.5 3.5 3.5 3.5-3.5"/></svg></span>
-                </div>
-                <div class="ui-stat__line">
-                  <span class="ui-stat__num" data-stat-num>348</span>
-                  <span class="ui-chip ui-chip--plain ui-stat__delta">6 por pedir</span>
-                  <span class="ui-stat__sub">con poco stock</span>
-                </div>
-              </div>
-              <div class="ui-stat__chart">
-                <svg class="ui-stat__svg" viewBox="0 0 400 120" preserveAspectRatio="none" aria-hidden="true">
-                  <path class="ui-stat__grid" d="M0 30.5H400M0 60.5H400M0 90.5H400"/>
-                  <path class="ui-stat__cover" fill-rule="evenodd" d=""/>
-                  <g class="ui-stat__bars"><rect rx="3" x="0.00" y="59" width="21.14" height="61"/><rect rx="3" x="29.14" y="44" width="21.14" height="76"/><rect rx="3" x="58.29" y="52" width="21.14" height="68"/><rect rx="3" x="87.43" y="38" width="21.14" height="82"/><rect rx="3" x="116.57" y="47" width="21.14" height="73"/><rect rx="3" x="145.71" y="30" width="21.14" height="90"/><rect rx="3" x="174.86" y="66" width="21.14" height="54"/><rect rx="3" x="204.00" y="41" width="21.14" height="79"/><rect rx="3" x="233.14" y="35" width="21.14" height="85"/><rect rx="3" x="262.29" y="50" width="21.14" height="70"/><rect rx="3" x="291.43" y="28" width="21.14" height="92"/><rect rx="3" x="320.57" y="33" width="21.14" height="87"/><rect rx="3" x="349.71" y="62" width="21.14" height="58"/><rect rx="3" x="378.86" y="22" width="21.14" height="98"/></g>
-                </svg>
-                <div class="ui-stat__axis" aria-hidden="true"><span>17 nov</span><span>24 nov</span><span>Hoy</span></div>
-              </div>
-            </div>
-          </div></div></div>
-        </article>
-        <article class="card card--row card--open span-6">
-          <h3>Asesoría tecnológica</h3>
-          <p>Revisamos cómo trabaja tu negocio y te decimos qué herramienta digital te ahorra tiempo, sea nuestra o de otros.</p>
-          <div class="panel"><div class="stage stage--fade-b"><div class="at-rise fit" style="--fit-max:400px;--ax:max(24px, 50% - 200px);--ay:calc(100% - 200px);--ay-sm:calc(100% - 200px)">
-            <div class="ui ui-panel ui-checks" data-ui="checklist">
-              <div class="ui-checks__head"><div class="ui-title">Plan para la ferretería</div><span class="ui-spacer"></span><div class="ui-meta" data-checks-count>2 de 4</div></div>
-              <div class="ui-checks__bar"><i data-checks-bar style="--k:0.5"></i></div>
-              <ul class="ui-checks__list">
-                <li class="ui-check is-done"><span class="ui-check__box"><svg viewBox="0 0 16 16"><path d="m4.5 8.2 2.3 2.3 4.7-5"/></svg></span><span class="ui-check__label">Pasar el cuaderno de ventas a una base de datos</span></li>
-                <li class="ui-check is-done"><span class="ui-check__box"><svg viewBox="0 0 16 16"><path d="m4.5 8.2 2.3 2.3 4.7-5"/></svg></span><span class="ui-check__label">Catálogo con precios en la web</span></li>
-                <li class="ui-check"><span class="ui-check__box"><svg viewBox="0 0 16 16"><path d="m4.5 8.2 2.3 2.3 4.7-5"/></svg></span><span class="ui-check__label">Alertas de stock bajo</span></li>
-                <li class="ui-check"><span class="ui-check__box"><svg viewBox="0 0 16 16"><path d="m4.5 8.2 2.3 2.3 4.7-5"/></svg></span><span class="ui-check__label">Pedidos a proveedores por WhatsApp</span></li>
-              </ul>
-            </div>
-          </div></div></div>
-        </article>
+      <div class="kiln" data-kiln>
+        <div class="kiln__card is-on" tabindex="0" aria-expanded="true" style="--dot:#74c0d1">
+          <div class="kiln__art" aria-hidden="true">
+            <svg viewBox="0 0 600 700" preserveAspectRatio="xMidYMid slice"><defs>
+              <linearGradient id="k1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0f2a32"/><stop offset=".55" stop-color="#1a4a57"/><stop offset="1" stop-color="#0a161a"/></linearGradient>
+              <radialGradient id="k1g" cx=".68" cy=".26" r=".55"><stop offset="0" stop-color="#74c0d1" stop-opacity=".55"/><stop offset="1" stop-color="#0a161a" stop-opacity="0"/></radialGradient></defs>
+              <rect width="600" height="700" fill="url(#k1)"/><rect width="600" height="700" fill="url(#k1g)"/>
+              <g fill="none" stroke="rgba(116,192,209,.35)" stroke-width="2"><path d="M150 380 C230 300 300 420 380 300 S 470 220 500 240"/><path d="M150 380 L240 470 L360 440 L460 520"/></g>
+              <g fill="#0b1d22" stroke="#74c0d1" stroke-width="2.5"><circle cx="150" cy="380" r="22"/><circle cx="380" cy="300" r="22"/><circle cx="500" cy="240" r="16"/><circle cx="240" cy="470" r="16"/><circle cx="360" cy="440" r="18"/><circle cx="460" cy="520" r="14"/></g>
+              <circle cx="150" cy="380" r="9" fill="#f0a48f"/><circle cx="380" cy="300" r="9" fill="#9A87E6"/><circle cx="360" cy="440" r="7" fill="#74c0d1"/>
+              <g transform="translate(120 150)"><rect width="230" height="96" rx="16" fill="rgba(255,255,255,.08)" stroke="rgba(255,255,255,.18)"/><rect x="22" y="24" width="120" height="10" rx="5" fill="rgba(255,255,255,.55)"/><rect x="22" y="48" width="180" height="8" rx="4" fill="rgba(255,255,255,.22)"/><rect x="22" y="66" width="140" height="8" rx="4" fill="rgba(255,255,255,.22)"/></g>
+            </svg>
+          </div>
+          <div class="kiln__shade"></div>
+          <div class="kiln__sliver" aria-hidden="true"><span>01</span><span class="kiln__vtitle">Asesorías</span><span class="kiln__dot"></span></div>
+          <div class="kiln__text">
+            <span class="kiln__kicker">01 · Asesorías tecnológicas</span>
+            <h3>Elige bien la tecnología de tu negocio</h3>
+            <p>Revisamos cómo trabajas y te decimos qué software usar, qué procesos pasar a digital y por dónde empezar, sea con nuestras herramientas o con las de otros.</p>
+            <a class="kiln__cta" href="https://wa.me/573150140881?text=Hola%2C%20quiero%20una%20asesor%C3%ADa%20tecnol%C3%B3gica" target="_blank" rel="noopener">Pedir una asesoría<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          </div>
+        </div>
+
+        <div class="kiln__card" tabindex="0" aria-expanded="false" style="--dot:#b39ff0">
+          <div class="kiln__art" aria-hidden="true">
+            <svg viewBox="0 0 600 700" preserveAspectRatio="xMidYMid slice"><defs>
+              <linearGradient id="k2" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#14121f"/><stop offset=".55" stop-color="#2d2557"/><stop offset="1" stop-color="#4a3a8c"/></linearGradient>
+              <radialGradient id="k2g" cx=".5" cy=".38" r=".5"><stop offset="0" stop-color="#9A87E6" stop-opacity=".6"/><stop offset="1" stop-color="#14121f" stop-opacity="0"/></radialGradient></defs>
+              <rect width="600" height="700" fill="url(#k2)"/><rect width="600" height="700" fill="url(#k2g)"/>
+              <g fill="none" stroke="rgba(179,159,240,.3)" stroke-width="2"><circle cx="300" cy="250" r="120"/><ellipse cx="300" cy="250" rx="50" ry="120"/><path d="M180 250h240M196 190h208M196 310h208"/></g>
+              <g transform="translate(170 360)"><rect width="260" height="170" rx="14" fill="#f5efe8"/><path d="M0 14 130 104 260 14" fill="none" stroke="#c9bfe8" stroke-width="5" stroke-linejoin="round"/><path d="M14 0h232a14 14 0 0 1 14 14L130 104 0 14A14 14 0 0 1 14 0z" fill="#e9e2fb"/></g>
+              <g transform="translate(250 420)"><circle cx="50" cy="40" r="34" fill="#9A87E6"/><text x="50" y="54" fill="#fff" font-family="monospace" font-size="38" font-weight="bold" text-anchor="middle">@</text></g>
+            </svg>
+          </div>
+          <div class="kiln__shade"></div>
+          <div class="kiln__sliver" aria-hidden="true"><span>02</span><span class="kiln__vtitle">Dominios y correo</span><span class="kiln__dot"></span></div>
+          <div class="kiln__text">
+            <span class="kiln__kicker">02 · Dominios y correo empresarial</span>
+            <h3>Tu marca con dominio y correo propios</h3>
+            <p>Registramos tu dominio, lo conectamos a tu página y configuramos correos como ventas@tunegocio.com, con los registros bien hechos para que tus mensajes no lleguen a spam.</p>
+            <a class="kiln__cta" href="https://wa.me/573150140881?text=Hola%2C%20quiero%20configurar%20mi%20dominio%20y%20correo%20empresarial" target="_blank" rel="noopener">Configurar mi dominio<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          </div>
+        </div>
+
+        <div class="kiln__card" tabindex="0" aria-expanded="false" style="--dot:#f0a48f">
+          <div class="kiln__art" aria-hidden="true">
+            <svg viewBox="0 0 600 700" preserveAspectRatio="xMidYMid slice"><defs>
+              <linearGradient id="k3" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2a1a14"/><stop offset=".5" stop-color="#5a3022"/><stop offset="1" stop-color="#170f0c"/></linearGradient>
+              <radialGradient id="k3g" cx=".5" cy=".4" r=".5"><stop offset="0" stop-color="#f0a48f" stop-opacity=".55"/><stop offset="1" stop-color="#170f0c" stop-opacity="0"/></radialGradient></defs>
+              <rect width="600" height="700" fill="url(#k3)"/><rect width="600" height="700" fill="url(#k3g)"/>
+              <g transform="translate(130 200)"><rect x="20" width="300" height="200" rx="14" fill="#1b1412" stroke="rgba(240,164,143,.5)" stroke-width="3"/><rect x="38" y="18" width="264" height="164" rx="6" fill="#2b1f1b"/>
+                <rect x="58" y="44" width="150" height="10" rx="5" fill="rgba(240,164,143,.7)"/><rect x="58" y="68" width="210" height="8" rx="4" fill="rgba(255,255,255,.18)"/><rect x="58" y="88" width="180" height="8" rx="4" fill="rgba(255,255,255,.18)"/>
+                <rect x="58" y="128" width="224" height="12" rx="6" fill="rgba(255,255,255,.1)"/><rect x="58" y="128" width="168" height="12" rx="6" fill="#f0a48f"/>
+                <path d="M0 200h340l-20 22H20z" fill="#3a2a24"/></g>
+              <g transform="translate(400 430)" fill="none" stroke="#f5efe8" stroke-width="10" stroke-linecap="round"><circle cx="0" cy="0" r="30"/><path d="M0-46v-12M0 46v12M-46 0h-12M46 0h12M-33-33l-8-8M33 33l8 8M-33 33l-8 8M33-33l8-8"/></g>
+            </svg>
+          </div>
+          <div class="kiln__shade"></div>
+          <div class="kiln__sliver" aria-hidden="true"><span>03</span><span class="kiln__vtitle">Mantenimiento</span><span class="kiln__dot"></span></div>
+          <div class="kiln__text">
+            <span class="kiln__kicker">03 · Mantenimiento técnico</span>
+            <h3>Computadores rápidos y sin sustos</h3>
+            <p>Limpieza interna, formateo, instalación de programas, cambio a disco SSD y diagnóstico de equipos lentos, para que tu negocio no se detenga.</p>
+            <a class="kiln__cta" href="https://wa.me/573150140881?text=Hola%2C%20necesito%20mantenimiento%20para%20mis%20computadores" target="_blank" rel="noopener">Pedir mantenimiento<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          </div>
+        </div>
       </div>
     </div>
   </section>
@@ -547,22 +590,20 @@
       <div class="grid">
         <div class="span-4 stack-4">
           <a class="nav__logo" href="#top"><svg class="logo-mark" viewBox="0 0 48 48" aria-hidden="true"><path d="M11 12 L24 37" stroke="#9A87E6" stroke-width="9" stroke-linecap="round" fill="none"/><path d="M37 12 L24 37" stroke="#F0A48F" stroke-width="9" stroke-linecap="round" fill="none"/></svg>Venuz</a>
-          <p class="footer__lede">Software y páginas web para negocios, desde Medellín, Colombia.</p>
+          <p class="footer__lede">Empresa de software en Medellín, Colombia.</p>
         </div>
         <div class="span-2 footer__col"><h3>Productos</h3><ul><li><a href="#citas">Venuz Citas</a></li><li><a href="#aurora">Aurora</a></li></ul></div>
-        <div class="span-2 footer__col"><h3>Servicios</h3><ul><li><a href="#servicios">Páginas web</a></li><li><a href="#servicios">Inventario</a></li></ul></div>
-        <div class="span-2 footer__col"><h3>Nosotros</h3><ul><li><a href="#nosotros">Quiénes somos</a></li><li><a href="#nosotros">Cómo trabajamos</a></li></ul></div>
-        <div class="span-2 footer__col"><h3>Contacto</h3><ul><li><a href="mailto:hola@venuzsoftware.tech">Correo</a></li><li><a href="https://www.instagram.com/venuzsoftware/" target="_blank" rel="noopener">Instagram</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>Empresa</h3><ul><li><a href="#portafolio">Portafolio</a></li><li><a href="#servicios">Servicios</a></li><li><a href="#nosotros">Quiénes somos</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>Legal</h3><ul><li><a href="privacidad.html">Política de privacidad</a></li><li><a href="terminos.html">Términos y condiciones</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>Contacto</h3><ul><li><a href="https://wa.me/573150140881" target="_blank" rel="noopener">+57 315 014 0881</a></li><li><a href="mailto:hola@venuzsoftware.tech">hola@venuzsoftware.tech</a></li><li><a href="https://www.instagram.com/venuzsoftware/" target="_blank" rel="noopener">Instagram</a></li></ul></div>
       </div>
       <div class="footer__legal">
-        <span>&copy; 2026 Venuz Software</span>
-        <span class="t-small">Los nombres y logos de productos son marcas de sus dueños.</span>
+        <span>&copy; 2026 Venuz Software. Todos los derechos reservados.</span>
+        <span class="t-small">Venuz® es una marca registrada de Venuz Software. Los demás nombres y logos son marcas de sus dueños.</span>
       </div>
     </div>
   </div>
 </footer>
-
-
 
 <nav class="actionbar" aria-label="Acción rápida">
   <a class="btn btn--primary" href="https://wa.me/573150140881" target="_blank" rel="noopener">Escribir por WhatsApp</a>
@@ -572,5 +613,7 @@
 <script type="module" src="assets/motion/motion.js"></script>
 <script type="module" src="assets/layout/layout.js"></script>
 <script type="module" src="assets/diagrams/mount.js"></script>
+<script src="assets/site/site.js" defer></script>
+<script src="assets/site/flow.js" defer></script>
 </body>
 </html>
